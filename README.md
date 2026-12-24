@@ -1,2 +1,9 @@
-# Network File System Thesis Repository
-This is an initial repository to concentrate cariculum and run test code for a thesis in a network file system
+# Distributed File System Over SSH
+
+## Table of Contents
+
+1.  [Description](#descr)
+2.  [Distibuted System Layout](#layout)
+    - [DFS Flow Diagram](#fd)
+    -  [Name Server ERD Diagram](#erd)
+3.  [Fuse Function Mapping](#ffm)

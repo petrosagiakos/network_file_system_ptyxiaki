@@ -1,0 +1,36 @@
+services:
+    name_server:
+        image: postgres:15
+        container_name: name-server
+        ports:
+            - "8001:5432"
+        environment:
+            POSTGRES_DB: dbname
+            POSTGRES_USER: admin
+            POSTGRES_PASSWORD: admin
+        networks:
+            internal:
+                ipv4_address: 10.27.0.186
+        volumes:
+            - ./name-server/init:/docker-entrypoint-initdb.d
+    storage_server_1:
+        image: atmoz/sftp
+        container_name: sftp_blob
+        ports:
+            - "2221:22"
+        ulimits:
+            nofile:
+                soft: 65536
+                hard: 65536
+        networks:
+            internal:
+                ipv4_address: 10.27.0.34
+        command: foo:pass:::upload
+        restart: unless-stopped
+networks:
+    internal:
+        driver: bridge
+        ipam:
+            config:
+                - subnet: 10.27.0.0/16
+                  gateway: 10.27.0.1
