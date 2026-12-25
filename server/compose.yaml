@@ -1,6 +1,6 @@
 services:
     name_server:
-        image: postgres:15
+        build: ./nameserver
         container_name: name-server
         ports:
             - "8001:5432"
